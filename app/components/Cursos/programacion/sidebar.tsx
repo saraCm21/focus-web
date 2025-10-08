@@ -1,9 +1,9 @@
 "use client";
 
 import { FileText, ClipboardList, FolderOpen, BookOpen, Award, Clock, Home } from "lucide-react";
-import { MiniCalendar } from "./calendar";
+import { MiniCalendar } from "../calendar";
 import Image from "next/image";
-import { useState } from "react";
+// (useState removed because selected and setSelected are received via props)
 
 const menuItems = [
   { icon: Home, label: "Inicio" },
@@ -15,8 +15,12 @@ const menuItems = [
   { icon: Clock, label: "Pendientes" },
 ];
 
-export function Sidebar() {
-  const [selected, setSelected] = useState("Actividades");
+interface SidebarProps {
+  selected: string;
+  setSelected: (value: string) => void;
+}
+
+export function Sidebar({ selected, setSelected }: SidebarProps) {
 
   return (
     <aside className="w-80 bg-white text-gray-900 flex flex-col shadow-lg border-r border-gray-200">

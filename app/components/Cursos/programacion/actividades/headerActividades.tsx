@@ -32,30 +32,23 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
-export function Header() {
+export function HeaderActividades() {
   return (
     <header className="bg-primary text-primary-foreground border-b border-white/10 shadow-md">
       <div className="flex items-center justify-between px-8 py-5">
         {/* Lado izquierdo: título y navegación */}
         <div className="flex items-center gap-10">
-          <h1 className="text-2xl font-semibold tracking-wide">Presentación Inicial</h1>
+          <h1 className="text-2xl font-semibold tracking-wide">Actividades</h1>
           <nav className="flex gap-5">
             <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-white/10">
-              Resumen
+              Pendientes
             </Button>
             <Button
               variant="ghost"
               size="sm"
               className="text-primary-foreground/90 hover:bg-white/10 hover:text-primary-foreground"
             >
-              Mapa de trabajo
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-primary-foreground/90 hover:bg-white/10 hover:text-primary-foreground"
-            >
-              Guía de Actividades
+              Realizadas
             </Button>
           </nav>
         </div>
