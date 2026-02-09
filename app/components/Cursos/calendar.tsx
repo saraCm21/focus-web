@@ -19,7 +19,7 @@ export function MiniCalendar() {
   for (let i = 1; i <= daysInMonth; i++) days.push(i);
 
   return (
-    <div className="bg-gray-100 p-1 rounded-lg shadow w-[200px] text-gray-700 text-[10px]">
+    <div className="bg-gray-200 p-1 rounded-lg shadow w-[200px] text-gray-700 text-[10px]">
       {/* Encabezado */}
       <div className="flex items-center justify-between mb-1">
         <button

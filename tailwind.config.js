@@ -8,6 +8,10 @@ module.exports = {
   ],
   theme: {
   	extend: {
+		maxWidth: {
+			'8xl': '90rem', // 1440px
+			'9xl': '100rem', // 1600px
+		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

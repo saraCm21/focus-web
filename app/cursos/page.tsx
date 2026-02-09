@@ -10,12 +10,12 @@ export default function Asignaturas() {
   const [showPerfil, setShowPerfil] = useState(false);
 
   const materias = [
-    { id: 1, nombre: "Matemáticas", profesor: "Prof. Juan Pérez", descripcion: "Álgebra, cálculo y geometría.", imagen: "/matematicas.png", link: "/asignaturas/matematicas" },
-    { id: 2, nombre: "Historia", profesor: "Prof. Ana Gómez", descripcion: "Historia universal y de Colombia.", imagen: "/historia.png", link: "/asignaturas/historia" },
+    { id: 1, nombre: "Matemáticas", profesor: "Prof. Juan Pérez", descripcion: "Álgebra, cálculo y geometría.", imagen: "/matematicas.png", link: "" },
+    { id: 2, nombre: "Historia", profesor: "Prof. Ana Gómez", descripcion: "Historia universal y de Colombia.", imagen: "/historia.png", link: "" },
     { id: 3, nombre: "Programación", profesor: "Prof. Carlos Ruiz", descripcion: "Introducción a la programación en Java.", imagen: "/poo.png", link: "/cursos/programacionCurso" },
-    { id: 4, nombre: "Biología", profesor: "Prof. Laura Torres", descripcion: "Estructura celular, genética y ecosistemas.", imagen: "/biologia.png", link: "/asignaturas/biologia" },
-    { id: 5, nombre: "Inglés", profesor: "Prof. David Smith", descripcion: "Gramática, vocabulario y conversación.", imagen: "/ingles.png", link: "/asignaturas/ingles" },
-    { id: 6, nombre: "Física", profesor: "Prof. Marta Ramírez", descripcion: "Mecánica, electricidad y termodinámica.", imagen: "/fisica.png", link: "/asignaturas/fisica" },
+    { id: 4, nombre: "Biología", profesor: "Prof. Laura Torres", descripcion: "Estructura celular, genética y ecosistemas.", imagen: "/biologia.png", link: "" },
+    { id: 5, nombre: "Inglés", profesor: "Prof. David Smith", descripcion: "Gramática, vocabulario y conversación.", imagen: "/ingles.png", link: "" },
+    { id: 6, nombre: "Física", profesor: "Prof. Marta Ramírez", descripcion: "Mecánica, electricidad y termodinámica.", imagen: "/fisica.png", link: "" },
   ];
 
   return (

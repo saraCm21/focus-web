@@ -1,45 +1,53 @@
-import { FaHeadset, FaFilePdf, FaFileCode, FaVideo } from "react-icons/fa"
+import { useEffect, useState } from "react";
+import { FaHeadset, FaFilePdf, FaFileCode, FaVideo } from "react-icons/fa";
 
-const recursos = [
-  {
-    nombre: "Guía de Variables y Tipos",
-    tipo: "PDF",
-    fechaSubida: "2025-10-01",
-    link: "https://example.com/guia-variables.pdf",
-  },
-  {
-    nombre: "Tutorial Estructuras de Control",
-    tipo: "Video",
-    fechaSubida: "2025-10-03",
-    link: "https://example.com/tutorial-estructuras.mp4",
-  },
-  {
-    nombre: "Código de ejemplo: Funciones",
-    tipo: "Código",
-    fechaSubida: "2025-10-05",
-    link: "https://github.com/usuario/funciones-ejemplo",
-  },
-  {
-    nombre: "Proyecto Final Plantilla",
-    tipo: "Código",
-    fechaSubida: "2025-10-10",
-    link: "https://github.com/usuario/proyecto-final",
-  },
-]
+interface Recurso {
+  id_recurso?: number;
+  id_curso: number;
+  titulo: string;
+  descripcion: string;
+  enlace: string;
+  tipo: "documento" | "video" | "codigo" | "otro";
+}
 
 export function ContenidoRepositorio() {
-  const getIcon = (tipo: string) => {
+  const [recursos, setRecursos] = useState<Recurso[]>([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("http://localhost:8080/recursos/curso/2")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setRecursos(data);
+        } else {
+          console.error("Los datos recibidos no son un arreglo:", data);
+          setError("Datos del servidor no válidos");
+        }
+      })
+      .catch((err) => {
+        console.error("Error al cargar recursos:", err);
+        setError("Error al cargar recursos");
+      })
+      .finally(() => setCargando(false));
+  }, []);
+
+  const getIcon = (tipo: Recurso["tipo"]) => {
     switch (tipo) {
-      case "PDF":
-        return <FaFilePdf className="text-red-500 w-6 h-6 mr-3" />
-      case "Video":
-        return <FaVideo className="text-purple-500 w-6 h-6 mr-3" />
-      case "Código":
-        return <FaFileCode className="text-blue-500 w-6 h-6 mr-3" />
+      case "documento":
+        return <FaFilePdf className="text-red-500 w-6 h-6 mr-3" />;
+      case "video":
+        return <FaVideo className="text-purple-500 w-6 h-6 mr-3" />;
+      case "codigo":
+        return <FaFileCode className="text-blue-500 w-6 h-6 mr-3" />;
       default:
-        return null
+        return null;
     }
-  }
+  };
+
+  if (cargando) return <p className="text-center mt-10">Cargando recursos...</p>;
+  if (error) return <p className="text-center mt-10 text-red-500">{error}</p>;
 
   return (
     <div className="relative min-h-screen bg-blue-100/70 flex flex-col items-center justify-start overflow-hidden pt-10 pb-20">
@@ -49,25 +57,27 @@ export function ContenidoRepositorio() {
         </h2>
 
         <div className="flex flex-col gap-6">
-          {recursos.map((recurso, idx) => (
-            <a
-              key={idx}
-              href={recurso.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-4 rounded-xl bg-white shadow-md hover:shadow-lg transition transform hover:scale-[1.02]"
-            >
-              <div className="flex items-center">
-                {getIcon(recurso.tipo)}
-                <div className="flex flex-col">
-                  <span className="text-lg font-semibold text-gray-800">{recurso.nombre}</span>
-                  <span className="text-sm text-gray-500">
-                    Subido: {recurso.fechaSubida} | Tipo: {recurso.tipo}
-                  </span>
+          {recursos.length > 0 ? (
+            recursos.map((recurso, idx) => (
+              <a
+                key={recurso.id_recurso ?? idx} // fallback seguro para key
+                href={recurso.enlace}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-4 rounded-xl bg-white shadow-md hover:shadow-lg transition transform hover:scale-[1.02]"
+              >
+                <div className="flex items-center">
+                  {getIcon(recurso.tipo)}
+                  <div className="flex flex-col">
+                    <span className="text-lg font-semibold text-gray-800">{recurso.titulo}</span>
+                    <span className="text-sm text-gray-500">{recurso.descripcion}</span>
+                  </div>
                 </div>
-              </div>
-            </a>
-          ))}
+              </a>
+            ))
+          ) : (
+            <p className="text-center text-gray-600">No hay recursos disponibles.</p>
+          )}
         </div>
       </div>
 
@@ -79,5 +89,8 @@ export function ContenidoRepositorio() {
         <FaHeadset size={28} />
       </button>
     </div>
-  )
+  );
 }
+
+
+

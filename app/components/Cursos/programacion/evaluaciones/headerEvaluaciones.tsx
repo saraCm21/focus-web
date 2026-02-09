@@ -32,7 +32,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
-export function HeaderEvaluaciones() {
+type HeaderEvaluacionesProps = {
+  onChangeSubSection?: (subSection?: string) => void;
+  onToggleNotes?: () => void;
+};
+
+export function HeaderEvaluaciones({ onToggleNotes }: HeaderEvaluacionesProps) {
   return (
     <header className="bg-primary text-primary-foreground border-b border-white/10 shadow-md">
       <div className="flex items-center justify-between px-8 py-5">
@@ -43,7 +48,9 @@ export function HeaderEvaluaciones() {
 
         {/* Lado derecho: botones funcionales */}
         <div className="flex items-center gap-3">
-          <Button variant="outline" size="sm" className="bg-white text-primary hover:bg-white/90">
+          <Button variant="outline" size="sm" className="bg-white text-primary hover:bg-white/90"
+          onClick={() => onToggleNotes?.()}
+          >
             Anotaciones
           </Button>
           <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-white/10">

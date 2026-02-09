@@ -4,7 +4,6 @@ import { Sidebar } from "../../components/Cursos/programacion/sidebar";
 import Footer from "../../components/Cursos/footer";
 
 // headers y contenidos
-import { HeaderInicio } from "../../components/Cursos/programacion/inicio/headerInicio";
 import { CourseContent } from "../../components/Cursos/programacion/inicio/course-content";
 import { HeaderActividades } from "../../components/Cursos/programacion/actividades/headerActividades";
 import { ContenidoActividades } from "../../components/Cursos/programacion/actividades/contenidoActividades";
@@ -12,42 +11,48 @@ import { HeaderEvaluaciones } from "../../components/Cursos/programacion/evaluac
 import { ContenidoEvaluaciones } from "../../components/Cursos/programacion/evaluaciones/contenidoEvaluaciones";
 import { HeaderRepositorio } from "../../components/Cursos/programacion/repositorio/headerRepositorio";
 import { ContenidoRepositorio } from "../../components/Cursos/programacion/repositorio/contenidoRepositorio";
-import { HeaderMaterial } from "../../components/Cursos/programacion/meterial/headerMaterial";
-import { ContenidoMaterial } from "../../components/Cursos/programacion/meterial/contenidoMaterial";
 import { HeaderCalificaciones } from "../../components/Cursos/programacion/calificaciones/headerCalificaciones";
 import { ContenidoCalificaciones } from "../../components/Cursos/programacion/calificaciones/ContenidoCalificaciones";
-
-
+import { HeaderPendientes } from "../../components/Cursos/programacion/pendientes/headerPendientes";
+import ContenidoPendientes from "../../components/Cursos/programacion/pendientes/contenidoPendientes";
+import { InicioPage } from "./inicioPage";
+import { NotesBlock } from "../../components/Cursos/blockNotas";
+import { MaterialPage } from "./materialPage";
 
 export default function Home() {
-  const [selected, setSelected] = useState("Inicio"); // por defecto Inicio
+  const [selected, setSelected] = useState("Inicio");
+  const [showNotes, setShowNotes] = useState(false);
+  const [materialSubSection, setMaterialSubSection] = useState("inicio");
 
-  // Función para renderizar Header según la opción seleccionada
-  const renderHeader = () => {
-    switch (selected) {
-      case "Inicio":
-        return <HeaderInicio />;
-      case "Actividades":
-        return <HeaderActividades />;
-      case "Evaluaciones":
-        return <HeaderEvaluaciones />;
-      case "Repositorio":
-        return <HeaderRepositorio />;
-      case "Material de Estudio":
-        return <HeaderMaterial />;
-      case "Calificaciones":
-        return <HeaderCalificaciones />;
-      // agrega los demás casos
-      default:
-        return <HeaderInicio />;
-    }
-  };
+const toggleNotes = () => setShowNotes(prev => !prev);
 
-  // Función para renderizar contenido según la opción seleccionada
+const renderHeader = () => {
+  switch (selected) {
+    case "Actividades":
+      return <HeaderActividades onToggleNotes={toggleNotes} />;
+
+    case "Evaluaciones":
+      return <HeaderEvaluaciones onToggleNotes={toggleNotes} />;
+
+    case "Repositorio":
+      return <HeaderRepositorio onToggleNotes={toggleNotes} />;
+
+    case "Calificaciones":
+      return <HeaderCalificaciones onToggleNotes={toggleNotes} />;
+
+    case "Pendientes":
+      return (
+        <HeaderPendientes onToggleNotes={toggleNotes} />);
+
+    default:
+      return null;
+  }
+};
+
   const renderContent = () => {
     switch (selected) {
       case "Inicio":
-        return <CourseContent />;
+        return <InicioPage />;
       case "Actividades":
         return <ContenidoActividades />;
       case "Evaluaciones":
@@ -55,10 +60,11 @@ export default function Home() {
       case "Repositorio":
         return <ContenidoRepositorio />;
       case "Material de Estudio":
-        return <ContenidoMaterial />;
+        return <MaterialPage />;
       case "Calificaciones":
         return <ContenidoCalificaciones />;
-      // agrega los demás casos
+      case "Pendientes":
+        return <ContenidoPendientes />;
       default:
         return <CourseContent />;
     }
@@ -66,15 +72,20 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar selected={selected} setSelected={setSelected} /> {/* pasa estado */}
+      <Sidebar selected={selected} setSelected={setSelected} />
+
       <div className="flex-1 flex flex-col">
         {renderHeader()}
-        <main className="flex-1 overflow-auto">
-          {renderContent()}
-        </main>
+
+        {/* === BLOC DE NOTAS GLOBAL === */}
+        {showNotes && <NotesBlock show={showNotes} onClose={() => setShowNotes(false)} />}
+
+        <main className="flex-1 overflow-auto">{renderContent()}</main>
+
         <Footer />
       </div>
     </div>
   );
 }
+
 

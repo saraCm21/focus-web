@@ -17,7 +17,7 @@ const totalPorcentaje = calificaciones.reduce((acc, item) => acc + item.porcenta
 
 export function ContenidoCalificaciones() {
   return (
-    <div className="relative min-h-screen bg-blue-50 flex flex-col items-center justify-start overflow-hidden pt-10 pb-20">
+    <div className="relative min-h-screen bg-blue-100/70 flex flex-col items-center justify-start overflow-hidden pt-10 pb-20">
       <div className="relative z-10 w-full px-16">
         <h2 className="text-5xl font-bold text-center mb-14 text-black">
           Calificaciones del curso
@@ -26,16 +26,16 @@ export function ContenidoCalificaciones() {
         {/* Tabla con tonos azulados */}
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse rounded-lg overflow-hidden shadow-md">
-            <thead className="bg-blue-300">
+            <thead className="bg-gray-400">
               <tr>
-                <th className="px-6 py-3 text-blue-900">Actividad</th>
-                <th className="px-6 py-3 text-blue-900">Porcentaje (%)</th>
-                <th className="px-6 py-3 text-blue-900">Calificación</th>
+                <th className="px-6 py-3 text-gray-900">Actividad</th>
+                <th className="px-6 py-3 text-gray-900">Porcentaje (%)</th>
+                <th className="px-6 py-3 text-gray-900">Calificación</th>
               </tr>
             </thead>
             <tbody className="bg-blue-50 divide-y divide-blue-200">
               {calificaciones.map((item, idx) => (
-                <tr key={idx} className="hover:bg-blue-100 transition">
+                <tr key={idx} className="hover:bg-blue-00 transition">
                   <td className="px-6 py-4">{item.actividad}</td>
                   <td className="px-6 py-4">{item.porcentaje}%</td>
                   <td className="px-6 py-4">{item.calificacion.toFixed(2)}</td>
@@ -43,7 +43,7 @@ export function ContenidoCalificaciones() {
               ))}
 
               {/* Fila total */}
-              <tr className="bg-blue-300 font-semibold">
+              <tr className="bg-gray-400 font-semibold">
                 <td className="px-6 py-4">Total</td>
                 <td className="px-6 py-4">{totalPorcentaje}%</td>
                 <td className="px-6 py-4">{totalCalificacion.toFixed(2)}</td>

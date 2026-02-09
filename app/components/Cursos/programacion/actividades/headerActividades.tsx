@@ -32,30 +32,26 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
-export function HeaderActividades() {
+type HeaderActividadesProps = {
+  onToggleNotes?: () => void;
+}
+
+
+
+export function HeaderActividades({ onToggleNotes }: HeaderActividadesProps) {
   return (
     <header className="bg-primary text-primary-foreground border-b border-white/10 shadow-md">
       <div className="flex items-center justify-between px-8 py-5">
         {/* Lado izquierdo: título y navegación */}
         <div className="flex items-center gap-10">
           <h1 className="text-2xl font-semibold tracking-wide">Actividades</h1>
-          <nav className="flex gap-5">
-            <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-white/10">
-              Pendientes
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-primary-foreground/90 hover:bg-white/10 hover:text-primary-foreground"
-            >
-              Realizadas
-            </Button>
-          </nav>
         </div>
 
         {/* Lado derecho: botones funcionales */}
         <div className="flex items-center gap-3">
-          <Button variant="outline" size="sm" className="bg-white text-primary hover:bg-white/90">
+          <Button variant="outline" size="sm" className="bg-white text-primary hover:bg-white/90"
+          onClick={() => onToggleNotes?.()}
+          >
             Anotaciones
           </Button>
           <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-white/10">

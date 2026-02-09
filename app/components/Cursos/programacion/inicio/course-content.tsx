@@ -3,11 +3,11 @@ import Image from "next/image"
 
 export function CourseContent() {
   return (
-    <div className="relative min-h-screen bg-blue-100/70 flex flex-col items-center justify-start overflow-hidden pt-10 pb-20">
+    <div className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden pt-10 pb-20">
       {/* Contenido principal */}
       <div className="relative z-10 max-w-6xl px-10">
         <h2 className="text-5xl font-bold text-center mb-14 text-gray-900">
-          Resumen del Curso de Programación
+          Presentación Inicial del Curso
         </h2>
 
         <div className="space-y-12">
